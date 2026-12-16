@@ -33,11 +33,65 @@ function lenhSach() {
   return { ma: 0, dong };
 }
 
+function coQuaHan(maBanDoc, phieuMuon, ngay) {
+  return phieuChuaTra(phieuMuon).some((p) => p.ban_doc === maBanDoc && p.han_tra < ngay);
+}
+
+function maPhieuMoi(phieuMuon) {
+  let max = 0;
+  for (const p of phieuMuon) {
+    const so = Number(String(p.ma).replace(/\D/g, '')) || 0;
+    if (so > max) max = so;
+  }
+  return 'PM' + String(max + 1).padStart(3, '0');
+}
+
+function lenhMuon(thamSo) {
+  const maSachRaw = String(thamSo[1] || '').trim();
+  const maBdRaw = String(thamSo[2] || '').trim();
+  if (!maSachRaw || !maBdRaw) {
+    return { ma: 1, loi: ['Cách dùng: node src/app.js muon <mã sách> <mã bạn đọc>'] };
+  }
+  const dsSach = docDuLieu('sach');
+  const sachObj = dsSach.find((s) => chuanMa(s.ma) === chuanMa(maSachRaw));
+  if (!sachObj) return { ma: 1, loi: [`Không có sách ${maSachRaw}`] };
+
+  const dsBanDoc = docDuLieu('ban_doc');
+  const bd = dsBanDoc.find((b) => chuanMa(b.ma) === chuanMa(maBdRaw));
+  if (!bd) return { ma: 1, loi: [`Không có bạn đọc ${maBdRaw}`] };
+
+  const phieuMuon = docDuLieu('phieu_muon');
+  const ngay = homNay();
+  if (coQuaHan(bd.ma, phieuMuon, ngay)) {
+    return { ma: 1, loi: [`${bd.ma} có sách quá hạn, cần trả trước khi mượn`] };
+  }
+  const dangGiu = phieuChuaTra(phieuMuon).filter((p) => p.ban_doc === bd.ma).length;
+  if (dangGiu >= 3) {
+    return { ma: 1, loi: [`${bd.ma} đang mượn 3 cuốn, không mượn thêm được`] };
+  }
+  if (soBanCon(sachObj, phieuMuon) <= 0) {
+    return { ma: 1, loi: [`Sách ${sachObj.ma} đã hết bản`] };
+  }
+  const maMoi = maPhieuMoi(phieuMuon);
+  const hanTra = congNgay(ngay, 14);
+  phieuMuon.push({
+    ma: maMoi,
+    sach: sachObj.ma,
+    ban_doc: bd.ma,
+    ngay_muon: ngay,
+    han_tra: hanTra,
+    ngay_tra: null,
+  });
+  ghiDuLieu('phieu_muon', phieuMuon);
+  return { ma: 0, dong: [`Đã tạo phiếu ${maMoi}: ${sachObj.ma} cho ${bd.ma}, hạn trả ${inNgay(hanTra)}`] };
+}
+
 // Chạy một lệnh. thamSo: mảng chữ sau "node src/app.js", ví dụ ['muon', 'S03', 'BD05'].
 // Trả { ma: mã thoát, dong: các dòng in ra màn hình (console.log), loi: các dòng báo lỗi (console.error) }.
 function chay(thamSo) {
   const lenh = thamSo[0];
   if (lenh === 'sach') return lenhSach();
+  if (lenh === 'muon') return lenhMuon(thamSo);
   return { ma: 1, loi: CACH_DUNG };
 }
 
