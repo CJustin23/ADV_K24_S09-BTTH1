@@ -1,0 +1,10 @@
+[
+  { "ma": "S01", "ten": "Lập trình JavaScript cơ bản", "tac_gia": "Nguyễn Văn Hùng", "so_ban": 2 },
+  { "ma": "S02", "ten": "Cấu trúc dữ liệu và giải thuật", "tac_gia": "Lê Minh Châu", "so_ban": 1 },
+  { "ma": "S03", "ten": "Mạng máy tính nhập môn", "tac_gia": "Trần Quốc Bảo", "so_ban": 3 },
+  { "ma": "S04", "ten": "Cơ sở dữ liệu", "tac_gia": "Phạm Thị Lan", "so_ban": 2 },
+  { "ma": "S05", "ten": "Kỹ năng thuyết trình", "tac_gia": "Đỗ Hoàng Yến", "so_ban": 1 },
+  { "ma": "S06", "ten": "Git cho người mới", "tac_gia": "Vũ Đức Anh", "so_ban": 2 },
+  { "ma": "S07", "ten": "Thiết kế giao diện web", "tac_gia": "Hoàng Mai Phương", "so_ban": 1 },
+  { "ma": "S08", "ten": "Toán rời rạc", "tac_gia": "Bùi Thanh Tâm", "so_ban": 2 }
+]

@@ -1,0 +1,11 @@
+[
+  { "ma": "PM001", "sach": "S01", "ban_doc": "BD01", "ngay_muon": "2026-11-20", "han_tra": "2026-12-04", "ngay_tra": "2026-12-02" },
+  { "ma": "PM002", "sach": "S02", "ban_doc": "BD01", "ngay_muon": "2026-12-08", "han_tra": "2026-12-22", "ngay_tra": null },
+  { "ma": "PM003", "sach": "S04", "ban_doc": "BD04", "ngay_muon": "2026-11-26", "han_tra": "2026-12-10", "ngay_tra": null },
+  { "ma": "PM004", "sach": "S03", "ban_doc": "BD03", "ngay_muon": "2026-12-10", "han_tra": "2026-12-24", "ngay_tra": null },
+  { "ma": "PM005", "sach": "S06", "ban_doc": "BD03", "ngay_muon": "2026-12-11", "han_tra": "2026-12-25", "ngay_tra": null },
+  { "ma": "PM006", "sach": "S08", "ban_doc": "BD03", "ngay_muon": "2026-12-15", "han_tra": "2026-12-29", "ngay_tra": null },
+  { "ma": "PM007", "sach": "S05", "ban_doc": "BD02", "ngay_muon": "2026-11-30", "han_tra": "2026-12-14", "ngay_tra": "2026-12-10" },
+  { "ma": "PM008", "sach": "S01", "ban_doc": "BD05", "ngay_muon": "2026-12-04", "han_tra": "2026-12-18", "ngay_tra": null },
+  { "ma": "PM009", "sach": "S07", "ban_doc": "BD02", "ngay_muon": "2026-12-01", "han_tra": "2026-12-15", "ngay_tra": null }
+]
