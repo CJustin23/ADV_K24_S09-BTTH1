@@ -10,6 +10,7 @@
 - `node scripts/thu.js tra PM004`: thử trả sách trên bản sao.
 - `node scripts/thu.js qua-han`: xem danh sách phiếu quá hạn trên bản sao.
 - `node scripts/thu.js tim mang`: tìm sách theo tên hoặc tác giả (không dấu) trên bản sao.
+- `node scripts/thu.js ban-doc BD04`: xem thông tin và các phiếu đang mượn của bạn đọc trên bản sao.
 - `node scripts/thu.js muon S03 BD05 + sach`: chạy nối nhiều lệnh trên cùng một bản sao dữ liệu.
 - `node src/app.js <lệnh> [tham số]`: chạy trực tiếp ứng dụng với thư mục dữ liệu thật hoặc `APP_DATA`.
 

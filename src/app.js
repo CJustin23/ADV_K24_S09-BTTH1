@@ -10,6 +10,7 @@ const CACH_DUNG = [
   '  node src/app.js tra <mã phiếu>                trả sách',
   '  node src/app.js qua-han                       phiếu quá hạn chưa trả',
   '  node src/app.js tim <từ khóa>                 tìm sách theo tên hoặc tác giả (không dấu)',
+  '  node src/app.js ban-doc <mã bạn đọc>          xem thông tin và phiếu đang mượn của bạn đọc',
 ];
 
 function chuanMa(s) {
@@ -152,6 +153,36 @@ function lenhTim(thamSo) {
   return { ma: 0, dong };
 }
 
+function lenhBanDoc(thamSo) {
+  const maBdRaw = String(thamSo[1] || '').trim();
+  if (!maBdRaw) {
+    return { ma: 1, loi: ['Cách dùng: node src/app.js ban-doc <mã bạn đọc>'] };
+  }
+  const dsBanDoc = docDuLieu('ban_doc');
+  const bd = dsBanDoc.find((b) => chuanMa(b.ma) === chuanMa(maBdRaw));
+  if (!bd) {
+    return { ma: 1, loi: [`Không có bạn đọc ${maBdRaw}`] };
+  }
+  const dsSach = docDuLieu('sach');
+  const tenSachTheoMa = new Map(dsSach.map((s) => [s.ma, s.ten]));
+  const phieuMuon = docDuLieu('phieu_muon');
+  const ngay = homNay();
+  const dangMuon = phieuChuaTra(phieuMuon)
+    .filter((p) => p.ban_doc === bd.ma)
+    .sort((a, b) => a.han_tra.localeCompare(b.han_tra) || a.ma.localeCompare(b.ma));
+  const dong = [`${bd.ma} | ${bd.ten} | đang mượn ${dangMuon.length}/3 cuốn`];
+  if (!dangMuon.length) {
+    dong.push('Không đang mượn sách nào');
+  } else {
+    for (const p of dangMuon) {
+      const tenSach = tenSachTheoMa.get(p.sach) || p.sach;
+      const duoi = p.han_tra < ngay ? ` | trễ ${soNgay(p.han_tra, ngay)} ngày` : '';
+      dong.push(`  ${p.ma} | ${p.sach} | ${tenSach} | hạn ${inNgay(p.han_tra)}${duoi}`);
+    }
+  }
+  return { ma: 0, dong };
+}
+
 // Chạy một lệnh. thamSo: mảng chữ sau "node src/app.js", ví dụ ['muon', 'S03', 'BD05'].
 // Trả { ma: mã thoát, dong: các dòng in ra màn hình (console.log), loi: các dòng báo lỗi (console.error) }.
 function chay(thamSo) {
@@ -161,6 +192,7 @@ function chay(thamSo) {
   if (lenh === 'tra') return lenhTra(thamSo);
   if (lenh === 'qua-han') return lenhQuaHan();
   if (lenh === 'tim') return lenhTim(thamSo);
+  if (lenh === 'ban-doc') return lenhBanDoc(thamSo);
   return { ma: 1, loi: CACH_DUNG };
 }
 
