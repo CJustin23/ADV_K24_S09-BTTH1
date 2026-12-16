@@ -9,6 +9,7 @@ const CACH_DUNG = [
   '  node src/app.js muon <mã sách> <mã bạn đọc>   tạo phiếu mượn, hạn trả sau 14 ngày',
   '  node src/app.js tra <mã phiếu>                trả sách',
   '  node src/app.js qua-han                       phiếu quá hạn chưa trả',
+  '  node src/app.js tim <từ khóa>                 tìm sách theo tên hoặc tác giả (không dấu)',
 ];
 
 function chuanMa(s) {
@@ -122,6 +123,35 @@ function lenhQuaHan() {
   return { ma: 0, dong };
 }
 
+function boDau(chu) {
+  return String(chu || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase();
+}
+
+function lenhTim(thamSo) {
+  const tuKhoa = thamSo.slice(1).join(' ').trim();
+  if (!tuKhoa) {
+    return { ma: 1, loi: ['Cách dùng: node src/app.js tim <từ khóa>'] };
+  }
+  const dich = boDau(tuKhoa);
+  const dsSach = docDuLieu('sach');
+  const phieuMuon = docDuLieu('phieu_muon');
+  const khop = dsSach.filter((s) => boDau(s.ten).includes(dich) || boDau(s.tac_gia).includes(dich));
+  if (!khop.length) {
+    return { ma: 0, dong: [`Không tìm thấy sách phù hợp với "${tuKhoa}"`] };
+  }
+  const dong = khop.map((s) => {
+    const con = soBanCon(s, phieuMuon);
+    const tinhTrang = con > 0 ? `còn ${con}/${s.so_ban}` : `hết (0/${s.so_ban})`;
+    return `${s.ma} | ${s.ten} | ${s.tac_gia} | ${tinhTrang}`;
+  });
+  return { ma: 0, dong };
+}
+
 // Chạy một lệnh. thamSo: mảng chữ sau "node src/app.js", ví dụ ['muon', 'S03', 'BD05'].
 // Trả { ma: mã thoát, dong: các dòng in ra màn hình (console.log), loi: các dòng báo lỗi (console.error) }.
 function chay(thamSo) {
@@ -130,6 +160,7 @@ function chay(thamSo) {
   if (lenh === 'muon') return lenhMuon(thamSo);
   if (lenh === 'tra') return lenhTra(thamSo);
   if (lenh === 'qua-han') return lenhQuaHan();
+  if (lenh === 'tim') return lenhTim(thamSo);
   return { ma: 1, loi: CACH_DUNG };
 }
 
