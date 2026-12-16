@@ -86,12 +86,34 @@ function lenhMuon(thamSo) {
   return { ma: 0, dong: [`Đã tạo phiếu ${maMoi}: ${sachObj.ma} cho ${bd.ma}, hạn trả ${inNgay(hanTra)}`] };
 }
 
+function lenhTra(thamSo) {
+  const maPhieuRaw = String(thamSo[1] || '').trim();
+  if (!maPhieuRaw) {
+    return { ma: 1, loi: ['Cách dùng: node src/app.js tra <mã phiếu>'] };
+  }
+  const phieuMuon = docDuLieu('phieu_muon');
+  const phieu = phieuMuon.find((p) => chuanMa(p.ma) === chuanMa(maPhieuRaw));
+  if (!phieu) {
+    return { ma: 1, loi: [`Không có phiếu ${maPhieuRaw}`] };
+  }
+  if (phieu.ngay_tra !== null) {
+    return { ma: 1, loi: [`Phiếu ${phieu.ma} đã trả ngày ${inNgay(phieu.ngay_tra)}`] };
+  }
+  const ngay = homNay();
+  phieu.ngay_tra = ngay;
+  ghiDuLieu('phieu_muon', phieuMuon);
+  const tre = soNgay(phieu.han_tra, ngay);
+  const duoi = tre > 0 ? ` (trễ ${tre} ngày)` : '';
+  return { ma: 0, dong: [`Đã trả phiếu ${phieu.ma}: ${phieu.sach} của ${phieu.ban_doc}${duoi}`] };
+}
+
 // Chạy một lệnh. thamSo: mảng chữ sau "node src/app.js", ví dụ ['muon', 'S03', 'BD05'].
 // Trả { ma: mã thoát, dong: các dòng in ra màn hình (console.log), loi: các dòng báo lỗi (console.error) }.
 function chay(thamSo) {
   const lenh = thamSo[0];
   if (lenh === 'sach') return lenhSach();
   if (lenh === 'muon') return lenhMuon(thamSo);
+  if (lenh === 'tra') return lenhTra(thamSo);
   return { ma: 1, loi: CACH_DUNG };
 }
 
